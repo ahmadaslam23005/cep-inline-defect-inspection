@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Complex Engineering Problem (CEP) – AI-Driven Inline Defect Inspection</title>
+<style>
+  @page {
+    size: 8.5in 11in;
+    margin: 0.85in 0.9in 0.8in 0.9in;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.28;
+    color: #000;
+  }
+
+  h1.doc-title {
+    font-size: 18pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: 0.1pt;
+  }
+
+  p.subtitle {
+    text-align: center;
+    font-size: 10.6pt;
+    margin: 7pt 0 0 0;
+    line-height: 1.3;
+  }
+
+  /* ---------- Metadata table ---------- */
+  table.meta {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18pt;
+    table-layout: fixed;
+  }
+
+  table.meta td {
+    border: 0.7pt solid #595959;
+    padding: 2.4pt 5pt;
+    font-size: 9.5pt;
+    vertical-align: middle;
+    line-height: 1.25;
+  }
+
+  table.meta td.label {
+    background: #EDF2F7;
+    font-weight: bold;
+  }
+
+  /* ---------- Headings ---------- */
+  h2.section {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #000;
+    margin: 22pt 0 11pt 0;
+    padding-bottom: 3pt;
+    border-bottom: 1pt solid #1B365D;
+    line-height: 1.15;
+    page-break-after: avoid;
+  }
+
+  h2.new-page {
+    page-break-before: always;
+    margin-top: 0;
+  }
+
+  h3.subsection {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 13pt 0 6pt 0;
+    line-height: 1.2;
+    page-break-after: avoid;
+  }
+
+  h4.subsub {
+    font-size: 10.8pt;
+    font-weight: bold;
+    font-style: italic;
+    margin: 10pt 0 4pt 0;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 7pt 0;
+    text-align: left;
+  }
+
+  ul {
+    margin: 4pt 0 7pt 0;
+    padding-left: 22pt;
+  }
+
+  li {
+    margin: 0 0 4.5pt 0;
+    text-align: left;
+    padding-left: 2pt;
+    page-break-inside: avoid;
+  }
+
+  .members .m { white-space: nowrap; }
+
+  b, strong { font-weight: bold; }
+
+  /* ---------- Data tables ---------- */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7pt 0 10pt 0;
+    table-layout: fixed;
+  }
+
+  table.data th,
+  table.data td {
+    border: 0.7pt solid #595959;
+    padding: 2.8pt 4.5pt;
+    font-size: 9.5pt;
+    line-height: 1.23;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  table.data th {
+    background: #EDF2F7;
+    font-weight: bold;
+  }
+
+  table.data tr {
+    page-break-inside: avoid;
+  }
+
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+  <h1 class="doc-title">COMPLEX ENGINEERING PROBLEM (CEP)</h1>
+  <p class="subtitle">Course: Artificial Intelligence (Undergraduate Level) | Topic: AI-Driven Inline Defect Inspection for Smart Manufacturing</p>
+
+  <table class="meta">
+    <tr>
+      <td class="label" style="width:19%;">Course Code / Title:</td>
+      <td style="width:31%;">IE-473: Artificial Intelligence</td>
+      <td class="label" style="width:19%;">Academic Level:</td>
+      <td style="width:31%;">Undergraduate (Semester 7)</td>
+    </tr>
+    <tr>
+      <td class="label">Problem Domain:</td>
+      <td>Industrial Computer Vision &amp; Smart Manufacturing</td>
+      <td class="label">Group Size:</td>
+      <td>4 Students per Team</td>
+    </tr>
+    <tr>
+      <td class="label">Mapped CLO / PLO:</td>
+      <td>CLO-3 | PLO-3 (Design)</td>
+      <td class="label">Duration:</td>
+      <td>4 Weeks</td>
+    </tr>
+    <tr>
+      <td class="label">Group Members:</td>
+      <td colspan="3" class="members"><span class="m">Ahmad Aslam (23005),</span> <span class="m">Masood Baig (________),</span> <span class="m">Muhammad Faham (________),</span> <span class="m">Aman Khan (________)</span></td>
+    </tr>
+    <tr>
+      <td class="label">Supervisor:</td>
+      <td colspan="3">Dr. Sajid Hussain</td>
+    </tr>
+  </table>
+
+  <h2 class="section">1. Problem Title &amp; Real-World Engineering Scenario</h2>
+
+  <p><b>Project Title: AI-Driven Inline Defect Inspection and Process-Traceability System for Smart Manufacturing</b></p>
+
+  <p>Manual visual inspection on production lines is slow, inconsistent across shifts, and frequently detects defects only after substantial value has been added downstream. The resulting rework, scrap, warranty claims, and customer dissatisfaction impose a significant cost burden on manufacturers, particularly in the automotive, electronics, metalworking, pharmaceutical, and aerospace sectors.</p>
+
+  <p>Modern production lines require inspection at rates of meters per minute or parts per second while detecting sub-visible defects below 0.1 mm, such as micro-cracks, misalignments, surface scratches, and coating flaws. Conventional machine-vision pipelines that rely on handcrafted thresholds or a single CNN fail in this environment due to four critical bottlenecks: (1) <b>sensitivity</b>—micro-defects are barely visible under production lighting and are easily confused with harmless surface texture; (2) <b>consistency</b>—detection accuracy drifts across shifts, operators, lighting conditions, and material batches; (3) <b>traceability</b>—defect data are not linked to upstream process variables such as temperature, pressure, line speed, vibration, and material batch, so root causes remain hidden; and (4) <b>deployability</b>—the system must operate inline at full line speed on edge hardware and integrate with existing MES/SCADA infrastructure without major downtime or prohibitive cost.</p>
+
+  <h3 class="subsection">Core Engineering Challenge</h3>
+
+  <p>Design, implement, and empirically evaluate an end-to-end inline inspection system capable of high-speed image acquisition, deep visual anomaly detection using CNNs and Vision Transformers, multimodal fusion with process-sensor data, real-time edge inference, and closed-loop defect-to-process traceability under strict latency, accuracy, and cost budgets.</p>
+
+  <h2 class="section">2. Complex Engineering Problem (CEP) Attributes Mapping</h2>
+
+  <p>In alignment with Outcome-Based Education (OBE) and Washington Accord accreditation standards, this problem exhibits the following defining characteristics of a Complex Engineering Problem:</p>
+
+  <table class="data">
+    <colgroup>
+      <col style="width:22%;">
+      <col style="width:8%;">
+      <col style="width:70%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>CEP Attribute</th>
+        <th>Code</th>
+        <th>Manifestation in This Problem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Depth of Knowledge Required</b></td>
+        <td>WP1</td>
+        <td>Requires integrating computer vision and image processing, deep learning (CNNs, Vision Transformers, anomaly detection), multimodal sensor fusion, edge computing (TensorRT/ONNX), industrial automation protocols (OPC-UA), and statistical quality control.</td>
+      </tr>
+      <tr>
+        <td><b>Conflicting Requirements</b></td>
+        <td>WP2</td>
+        <td>Engineers must balance competing trade-offs: higher-resolution imaging and larger ViT models improve sensitivity to sub-0.1 mm defects but directly increase inference latency, GPU cost, and false-positive alarms; aggressive thresholds reduce escapes but generate excessive scrap and operator fatigue.</td>
+      </tr>
+      <tr>
+        <td><b>Depth of Analysis</b></td>
+        <td>WP3</td>
+        <td>No single closed-form formula determines optimal camera/lighting settings, model architecture, anomaly thresholds, fusion weights, or augmentation policy; students must design controlled ablation experiments and diagnose false-positive versus miss failure modes to justify their design choices.</td>
+      </tr>
+      <tr>
+        <td><b>Infrequent / Novel Issues</b></td>
+        <td>WP4</td>
+        <td>Addresses non-trivial failure modes such as micro-crack detection under variable illumination, reflective surfaces, rare and imbalanced defect classes, domain shift across material batches, and correlation of defects with process excursions where standard supervised classifiers degrade.</td>
+      </tr>
+      <tr>
+        <td><b>Interdependence of Sub-Systems</b></td>
+        <td>WP7</td>
+        <td>Comprises tightly coupled modules: camera/lighting and frame acquisition, pre-processing and ROI extraction, CNN/ViT inference, multimodal sensor fusion, accept/reject decision logic, MES/SCADA integration, traceability database, and monitoring dashboards.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">3. System Architecture &amp; Functional Requirements</h2>
+
+  <h3 class="subsection">3.1 Image Acquisition &amp; Process-Linked Dataset Construction</h3>
+  <ul>
+    <li><b>Image Corpus:</b> Build a production-representative dataset of at least 10,000 annotated images (minimum 5,000 per shift across multiple shifts) covering defect-free parts and defect classes such as micro-cracks, misalignment, surface scratches, coating unevenness, and missing features, including reflective and low-contrast surfaces.</li>
+    <li><b>Intentional Difficulty Injection:</b> Include at least 8–10 deliberately hard scenarios (e.g., near-threshold micro-cracks, lighting glare, label noise, and known process-parameter excursions) to test robustness and traceability under realistic factory conditions.</li>
+    <li><b>Structure-Aware Data Management:</b> Preserve full-resolution images and region-of-interest annotations; synchronize every frame with timestamped process-sensor data and attach rich metadata (part ID, shift, machine ID, material batch, camera/lighting settings, defect class, and severity).</li>
+  </ul>
+
+  <h3 class="subsection">3.2 Vision Backbone &amp; Multimodal Fusion Subsystem</h3>
+  <ul>
+    <li><b>Dual-Branch Vision Architecture:</b> Combine a convolutional baseline (e.g., EfficientNet or ResNet) with a Vision Transformer (e.g., Swin or DeiT) for micro-defect feature extraction, and compare single-model, ensemble, and hybrid configurations.</li>
+    <li><b>Process-Sensor Fusion:</b> Fuse visual anomaly scores with process variables (temperature, pressure, line speed, and vibration) through a tunable late-fusion layer to improve detection sensitivity and support root-cause analysis.</li>
+    <li><b>Calibration &amp; Decision Logic:</b> Support confidence calibration, class-imbalance handling (focal/Dice loss), ROI-based localization, and configurable accept/reject thresholds that satisfy the false-positive and escape-rate targets.</li>
+  </ul>
+
+  <h3 class="subsection">3.3 Real-Time Inline Control &amp; Traceability Loop</h3>
+  <p>Students must implement an explicit pipeline or state machine (a custom deterministic controller, a ROS 2 node graph, or an edge inference service) comprising four specialized stages:</p>
+  <ul>
+    <li><b>1. Acquisition &amp; Pre-Processing Stage:</b> Triggers synchronized cameras and lighting, captures frames, performs normalization/denoising and ROI selection, and rejects unusable frames through image-quality checks.</li>
+    <li><b>2. Inference &amp; Anomaly Scoring Engine:</b> Runs the optimized CNN/ViT model on the edge GPU, produces a defect score, class label, and localization heatmap for each ROI, and enforces per-frame latency bounds.</li>
+    <li><b>3. Multimodal Fusion &amp; Decision Node:</b> Combines visual evidence with process-sensor context, applies calibrated thresholds, issues accept/reject/alert signals, and escalates low-confidence cases for human review.</li>
+    <li><b>4. Traceability &amp; Feedback Agent:</b> Logs every decision with image, score, timestamp, and process parameters to MES/SCADA and a time-series database; correlates defects with upstream settings and supports bounded retraining and active learning.</li>
+  </ul>
+
+  <h2 class="section">4. Engineering Constraints &amp; Non-Functional Requirements</h2>
+  <ul>
+    <li><b>Latency Budget:</b> End-to-end latency from frame capture to reject signal must remain below 200 ms at the 95th percentile (P95), with model inference under 20 ms per frame at a sustained throughput of at least 60 frames per second.</li>
+    <li><b>Compute &amp; Cost Efficiency:</b> The solution must run on a fixed edge-hardware budget (NVIDIA Jetson AGX Orin 32 GB class, total bill of materials not exceeding approximately PKR 530,000), using FP16/INT8 optimization and open-source frameworks, with no per-inspection cloud dependency.</li>
+    <li><b>Detection Accuracy &amp; False-Alarm Control:</b> Achieve at least 98% recall for critical defects (micro-cracks) and a false-positive rate of no more than 2% on defect-free parts, with a maximum escape rate of 1% on the held-out production test set.</li>
+    <li><b>Reliability &amp; Safety:</b> Support 24/7 operation in 0–50 °C and 5–80% relative humidity; fail safe on camera, lighting, or GPU faults; and comply with IEC 62061 / ISO 13849 where the inspection signal participates in safety-related control.</li>
+    <li><b>Observability &amp; Traceability:</b> Every inspection must emit a structured JSON record containing the frame ID, model version, class scores, decision, process parameters, and latency; dashboards must expose live false-positive/false-negative counts, throughput, and drift indicators.</li>
+  </ul>
+
+  <h2 class="section new-page">5. Mandatory Evaluation &amp; Ablation Protocol</h2>
+
+  <p>Teams must construct a curated Golden Evaluation Dataset of at least 2,000 labeled images from production-like data, stratified across five categories: (i) defect-free/normal (500), (ii) micro-cracks (500), (iii) misalignment (400), (iv) surface scratches/coating flaws (400), and (v) challenging edge cases such as glare and reflective surfaces (200). Systems must be quantitatively compared across three configurations: (1) a manual/classical computer-vision baseline, (2) a single CNN using RGB images only, and (3) the full multimodal CNN + ViT + sensor-fusion system.</p>
+
+  <table class="data">
+    <colgroup>
+      <col style="width:17%;">
+      <col style="width:20%;">
+      <col style="width:17%;">
+      <col style="width:17%;">
+      <col style="width:29%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Evaluation Dimension</th>
+        <th>Target Metrics</th>
+        <th>Baseline 1: Manual / Classical CV</th>
+        <th>Baseline 2: Single CNN (RGB Only)</th>
+        <th>Target: Multimodal CNN + ViT + Fusion</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Detection Quality</b></td>
+        <td>Precision, Recall, F1, mAP@0.5</td>
+        <td>Measured &amp; Reported</td>
+        <td>Measured &amp; Reported</td>
+        <td>≥ 0.98 recall on critical defects; ≤ 2% false-positive rate</td>
+      </tr>
+      <tr>
+        <td><b>Localization Accuracy</b></td>
+        <td>IoU / pixel AP</td>
+        <td>Measured &amp; Reported</td>
+        <td>Measured &amp; Reported</td>
+        <td>≥ 0.75 IoU on micro-crack regions</td>
+      </tr>
+      <tr>
+        <td><b>Robustness</b></td>
+        <td>Accuracy retention under glare, reflective surfaces, and batch shift</td>
+        <td>Measured &amp; Reported</td>
+        <td>Measured &amp; Reported</td>
+        <td>≥ 95% retention relative to nominal conditions</td>
+      </tr>
+      <tr>
+        <td><b>Operational Efficiency</b></td>
+        <td>P50/P95 latency (ms), throughput (fps), model size</td>
+        <td>Measured &amp; Reported</td>
+        <td>Measured &amp; Reported</td>
+        <td>P95 &lt; 200 ms; ≥ 60 fps; model size &lt; 100 MB</td>
+      </tr>
+      <tr>
+        <td><b>Traceability</b></td>
+        <td>Defect-to-process root-cause hit rate (top-3)</td>
+        <td>Not Applicable</td>
+        <td>Measured &amp; Reported</td>
+        <td>≥ 80% correct top-3 process-parameter identification</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">6. Project Milestones &amp; Required Deliverables</h2>
+  <ul>
+    <li><b>Milestone 1 (Week 1) Requirements, Hardware Setup &amp; Dataset Pipeline:</b> Submit the camera/lighting configuration, calibration report, annotation protocol, dataset schema, and an initial production-representative dataset with synchronized process logs.</li>
+    <li><b>Milestone 2 (Week 2) Baseline Vision Model &amp; Golden Evaluation Dataset:</b> Implement the pre-processing and ROI pipeline, train the CNN baseline, report baseline precision/recall/latency, and submit the 2,000-image evaluation dataset with ground-truth labels.</li>
+    <li><b>Milestone 3 (Week 3) Multimodal Model &amp; Edge Deployment:</b> Complete the ViT branch, sensor-fusion layer, threshold calibration, and TensorRT/ONNX optimization; achieve inference under 20 ms on the target edge device and integrate the inspection signal with MES/SCADA via OPC-UA or REST.</li>
+    <li><b>Milestone 4 (Week 4) Traceability, Ablation Study, Technical Report &amp; Live Demo:</b> Submit a clean Git repository with reproducible setup, execution logs and dashboards, a live or recorded production-line demonstration, and an IEEE-style technical report (8–10 pages) analyzing failure cases and latency–accuracy–cost trade-offs.</li>
+  </ul>
+
+  <h2 class="section new-page">7. Assessment Rubric (100 Marks)</h2>
+
+  <table class="data">
+    <colgroup>
+      <col style="width:22%;">
+      <col style="width:8%;">
+      <col style="width:35%;">
+      <col style="width:35%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Criterion</th>
+        <th>Weight</th>
+        <th>Exemplary (85–100%)</th>
+        <th>Developing (&lt; 60%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Image Acquisition, Annotation &amp; Data Engineering</b></td>
+        <td>20%</td>
+        <td>Calibrated multi-shift dataset of 10,000+ images with synchronized process logs, rigorous labeling protocol, rich metadata, and explicit handling of class imbalance and hard cases.</td>
+        <td>Small single-shift dataset; inconsistent labels; missing process metadata; no attention to imbalance or difficult conditions.</td>
+      </tr>
+      <tr>
+        <td><b>Vision Model &amp; Multimodal Fusion Engineering</b></td>
+        <td>30%</td>
+        <td>CNN + ViT + sensor fusion demonstrably outperform single-branch baselines; calibrated thresholds, strong localization, and a well-documented ablation study.</td>
+        <td>Single off-the-shelf model; no fusion or calibration; marginal improvement over the baseline and no meaningful ablation.</td>
+      </tr>
+      <tr>
+        <td><b>Real-Time Edge Deployment &amp; Control Flow</b></td>
+        <td>20%</td>
+        <td>Clean deterministic pipeline with &lt; 200 ms P95 end-to-end latency, ≥ 60 fps throughput, graceful fail-safe handling, and working MES/SCADA integration.</td>
+        <td>Slow or unstable inference; no timing guarantees; missing failure handling or integration.</td>
+      </tr>
+      <tr>
+        <td><b>Traceability, Safety &amp; Operational Reliability</b></td>
+        <td>20%</td>
+        <td>Every defect linked to process parameters; live dashboards, drift detection, actionable root-cause analysis, and compliance with industrial safety requirements.</td>
+        <td>Defect logs lack context; no traceability, safety analysis, or reliability consideration.</td>
+      </tr>
+      <tr>
+        <td><b>Empirical Evaluation, Code Quality &amp; Defense</b></td>
+        <td>10%</td>
+        <td>Rigorous benchmark with error taxonomy and latency/cost plots; modular reproducible repository; articulate technical defense of design trade-offs.</td>
+        <td>Anecdotal results, hardcoded paths or keys, missing logs, and inability to explain system failures.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

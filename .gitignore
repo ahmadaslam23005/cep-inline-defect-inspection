@@ -1,0 +1,13 @@
+# Generated preview images
+check_page_*.png
+template_page_*.png
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor files
+.vscode/
+.idea/
+*.tmp
